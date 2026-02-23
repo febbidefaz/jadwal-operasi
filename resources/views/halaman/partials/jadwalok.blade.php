@@ -5,43 +5,44 @@
         @elseif ($loop->count >=2)
             <div class="col-12 col-md-6 p-1">
         @endif
-            <div class="card mb-0">
-                <div class="card-header" style="background-color: #C6AE82; padding: 5px 10px;">
-                    <h3 class="card-title" style="margin: 0; text-align: center; width: 100%; font-size: 17px;">
-                        <b>{{ $idDokter['dokter'] }}</b>
-                    </h3>
+            <div class="card ok-card mb-0">
+                <div class="ok-card-header">
+                    <div>
+                        <div class="ok-card-kicker">Dokter Operator</div>
+                        <h3 class="ok-card-title">{{ $idDokter['dokter'] }}</h3>
+                    </div>
+                    {{-- <div class="ok-card-meta">{{ count($detailPasienPerDokter[$idDokter['id']]) }} Kasus</div> --}}
                 </div>
-                <div class="card-body" style="padding: 0px; margin: 0px;">
+                <div class="card-body p-0 m-0">
                     <div class="table-responsive">
-                        <table class="table table-bordered m-0">
+                        <table class="table table-hover ok-table">
                             <thead>
                                 <tr>
-                                    <th style="padding: 2px 5px; font-size: 14px;">No</th>
-                                    <th style="padding: 2px 5px; font-size: 14px;">Nama</th>
-                                    <th style="padding: 2px 5px; font-size: 14px;">Ruang/Jam</th>
-                                    <th style="padding: 2px 5px; font-size: 14px;">Diagnosa</th>
-                                    <th style="padding: 2px 5px; font-size: 14px;">Asal</th>
+                                    <th>No</th>
+                                    <th>Pasien</th>
+                                    <th>Ruang/Jam</th>
+                                    <th>Diagnosa</th>
+                                    <th>Asal</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($detailPasienPerDokter[$idDokter['id']] as $key => $detailPasien)
-                                    <tr style="font-size: 14px;" 
-                                    class="editable-row {{$detailPasien['status']}}"
-                                    data-id="{{ $detailPasien['Doc_Id'] }}">
-
-                                        <td style="padding: 2px 5px;">{{ $key + 1 }}</td>
-                                        <td style="padding: 2px 5px;">
-                                            {{ $detailPasien['pasienRanap']['nama'] }} /
-                                            {{ $detailPasien['pasienRanap']['id'] }}
+                                    <tr class="editable-row {{$detailPasien['status']}}" data-id="{{ $detailPasien['Doc_Id'] }}">
+                                        <td>{{ $key + 1 }}</td>
+                                        <td>
+                                            <div class="ok-patient">
+                                                <span class="ok-patient-name">{{ $detailPasien['pasienRanap']['nama'] }}</span>
+                                                <span class="ok-patient-id">#{{ $detailPasien['pasienRanap']['id'] }}</span>
+                                            </div>
                                         </td>
-                                        <td style="padding: 2px 5px;">
-                                            {{ $detailPasien['ruangOK'] }} /
-                                            {{ date('H:i', strtotime($detailPasien['jam'])) }}
+                                        <td>
+                                            <div class="ok-room">
+                                                <strong>{{ $detailPasien['ruangOK'] }}</strong>
+                                                <span>{{ date('H:i', strtotime($detailPasien['jam'])) }}</span>
+                                            </div>
                                         </td>
-                                        <td style="padding: 2px 5px;">{{ $detailPasien['diagnosa'] }}</td>
-                                        <td style="padding: 2px 5px;">
-                                            {!! $detailPasien['pasienRanap']['ruangan'] !!}
-                                        </td>
+                                        <td>{{ $detailPasien['diagnosa'] }}</td>
+                                        <td>{!! $detailPasien['pasienRanap']['ruangan'] !!}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -115,7 +116,7 @@
                             <span>ID : {{$detailPasien['pasienRanap']['id']}}</span>
                             </div>
                             <div class="mb-3" style="font-size: 15pt;">
-                            <table class="tableAllPasien table-bordered m-0 table-hover" style="width: 100%">
+                            <table class="tableAllPasien table-hover m-0 table-hover" style="width: 100%">
                                 <thead>
                                 <tr>
                                     <th>ID Pasien</th>
