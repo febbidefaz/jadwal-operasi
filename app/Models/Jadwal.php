@@ -148,6 +148,9 @@ class Jadwal extends Model
         elseif($this->status == StatusConstant::OTS){
             return 'bg-warning'; // Untuk status 5
         }
+        elseif($this->status == StatusConstant::DURANTE){
+            return 'bg-primary'; // Untuk status 8
+        }
         elseif(in_array($this->status, StatusConstant::SELESAI)){
             return 'bg-danger'; // Untuk status 6 dan 7
         }else{
@@ -165,6 +168,9 @@ class Jadwal extends Model
         }
         elseif($this->status == StatusConstant::OTS){
             return 'Pasien Sudah Di OK'; // Untuk status 5
+        }
+        elseif($this->status == StatusConstant::DURANTE){
+            return 'Durante'; // Untuk status 8
         }
         elseif(in_array($this->status, StatusConstant::SELESAI)){
             return 'Selesai'; // Untuk status 6 dan 7

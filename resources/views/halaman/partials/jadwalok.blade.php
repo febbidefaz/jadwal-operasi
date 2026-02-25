@@ -20,8 +20,8 @@
                                 <tr>
                                     <th>No</th>
                                     <th>Pasien</th>
-                                    <th>Ruang/Jam</th>
-                                    <th>Diagnosa</th>
+                                    <th>Ruang</th>
+                                    {{-- <th>Diagnosa</th> --}}
                                     <th>Asal</th>
                                 </tr>
                             </thead>
@@ -38,10 +38,10 @@
                                         <td>
                                             <div class="ok-room">
                                                 <strong>{{ $detailPasien['ruangOK'] }}</strong>
-                                                <span>{{ date('H:i', strtotime($detailPasien['jam'])) }}</span>
+                                                {{-- <span>{{ date('H:i', strtotime($detailPasien['jam'])) }}</span> --}}
                                             </div>
                                         </td>
-                                        <td>{{ $detailPasien['diagnosa'] }}</td>
+                                        {{-- <td>{{ $detailPasien['diagnosa'] }}</td> --}}
                                         <td>{!! $detailPasien['pasienRanap']['ruangan'] !!}</td>
                                     </tr>
                                 @endforeach
@@ -65,8 +65,8 @@
                                 <form class="form_status" method="post" action="{{ route('updateStatus', ['id' => $detailPasien['Doc_Id']]) }}">
                                     @csrf
                                     <div class="mb-3">
-                                    <label for="recipient-name" class="col-form-label">Nama Pasien : </label>
-                                        {{ $detailPasien['pasienRanap']['nama']}} / 
+                                    <label for="recipient-name" class="col-form-label">ID Pasien : </label>
+                                        {{-- {{ $detailPasien['pasienRanap']['nama']}} /  --}}
                                         {{ $detailPasien['pasienRanap']['id']}}
                                     </div>
                                     <div class="mb-3">
@@ -81,6 +81,7 @@
                                         <option value="1">Daftar Pasien</option>
                                         <option value="3">Pasien Dipanggil</option>
                                         <option value="5">Pasien Sudah Di OK</option>
+                                        <option value="8">Durante</option>
                                         <option value="7">Selesai</option>
                                         </select>
                                     </div>

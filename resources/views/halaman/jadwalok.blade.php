@@ -387,6 +387,9 @@
         .legend-done { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
         .legend-done::before { background: #f59e0b; }
 
+            .legend-durante { background: rgba(59, 130, 246, 0.2); color: #bfdbfe; }
+        .legend-durante::before { background: #3b82f6; }
+
         .legend-finish { background: rgba(246, 246, 246, 0.2); color: #fecaca; }
         .legend-finish::before { background: #ef4444; }
 
@@ -503,6 +506,7 @@
                 <span class="legend-chip legend-waiting">Daftar Pasien</span>
                 <span class="legend-chip legend-call">Pasien Dipanggil</span>
                 <span class="legend-chip legend-done">Pasien Sudah Di OK</span>
+                 <span class="legend-chip legend-durante">Durante</span>
                 <span class="legend-chip legend-finish">Selesai</span>
             </div>
             <div class="text-end"><span class="jmlh_pasien">Jumlah Operasi</span></div>
