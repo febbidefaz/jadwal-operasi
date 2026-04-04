@@ -159,6 +159,7 @@
                                     <option value="1">Daftar Pasien</option>
                                     <option value="3">Pasien Dipanggil</option>
                                     <option value="5">Pasien Sudah Di OK</option>
+                                    <option value="8">Durante</option>
                                     <option value="7">Selesai</option>
                                   </select>
                                 </div>

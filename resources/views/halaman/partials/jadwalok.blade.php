@@ -5,72 +5,44 @@
         @elseif ($loop->count >=2)
             <div class="col-12 col-lg-6">  
         @endif
-          <div class="card mb-0" style="border-radius: 18px; border: 1px solid #D9E2EC; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow:hidden;">     
-                <div class="card-header text-center"
-                style="background-color: #DFF1EE; padding: 5px 10px; border-bottom: 1px solid #D9E2EC;">   
-                <h3 class="card-title" style="margin: 0; text-align: center; width: 100%;">
-                    <span style="font-size: 22px; font-weight: 700; color:#0f172a;">
-                        {{ $idDokter['dokter'] }}
-                    </span>
-                </h3>
+            <div class="card ok-card mb-0">
+                <div class="ok-card-header">
+                    <div>
+                        <div class="ok-card-kicker">Dokter Operator</div>
+                        <h3 class="ok-card-title">{{ $idDokter['dokter'] }}</h3>
+                    </div>
+                    {{-- <div class="ok-card-meta">{{ count($detailPasienPerDokter[$idDokter['id']]) }} Kasus</div> --}}
                 </div>
-                <div class="card-body" style="padding: 0px; margin: 0px;">
+                <div class="card-body p-0 m-0">
                     <div class="table-responsive">
-                        <table class="table table-borderless m-0">
-                            <thead style="background-color:#F8FAFC; color:#64748B;">        
+                        <table class="table table-hover ok-table">
+                            <thead>
                                 <tr>
-                                    <th style="padding: 2px 5px; font-size: 14px;">No</th>
-                                    <th style="padding: 2px 5px; font-size: 14px;">Nama</th>
-                                    <th style="padding: 2px 5px; font-size: 14px;">Ruang/Jam</th>
-                                    <th style="padding: 2px 5px; font-size: 14px;">Diagnosa</th>
-                                    <th style="padding: 2px 5px; font-size: 14px;">Asal</th>
+                                    <th>No</th>
+                                    <th>Pasien</th>
+                                    <th>Ruang</th>
+                                    {{-- <th>Diagnosa</th> --}}
+                                    <th>Asal</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($detailPasienPerDokter[$idDokter['id']] ?? [] as $key => $detailPasien)
-                                @php
-                                    $statusId = (int) $detailPasien['statusId'];
-                                    $statusLabel = match($statusId) {
-                                        1 => 'Daftar',
-                                        3 => 'Dipanggil',
-                                        5 => 'Di OK',
-                                        6 => 'Durante',
-                                        7 => 'Selesai',
-                                        default => '-'
-                                    };
-
-                                    $cellStyle = match($statusId) {
-                                        1 => 'background:#FFFFFF !important; color:#111827 !important; border:1px solid #E5E7EB;',
-                                        3 => 'background:#22C55E !important; color:white !important;',
-                                        5 => 'background:#FACC15 !important; color:black !important;',
-                                        6 => 'background:#2563EB !important; color:white !important;',
-                                        7 => 'background:#DC2626 !important; color:white !important;',
-                                        default => 'background:white !important; color:black !important;'
-                                    };
-
-                                    $firstCellStyle = match($statusId) {
-                                        1 => 'background:#FFFFFF !important; color:#111827 !important; border-left:6px solid transparent;',
-                                        3 => 'background:#22C55E !important; color:white !important; border-left:6px solid #22C55E;',
-                                        5 => 'background:#FACC15 !important; color:black !important; border-left:6px solid #FACC15;',
-                                        6 => 'background:#2563EB !important; color:white !important; border-left:6px solid #2563EB;',
-                                        7 => 'background:#DC2626 !important; color:white !important; border-left:6px solid #DC2626;',
-                                        default => 'background:white !important; color:black !important;'
-                                    };
-                                    @endphp
-                                  <tr class="editable-row" data-id="{{ $detailPasien['Doc_Id'] }}">
-                                        <td style="padding: 2px 5px; {{ $firstCellStyle }}">{{ $key + 1 }}</td>
-                                        <td style="padding: 2px 5px; {{ $cellStyle }}">
-                                            <strong>{{ $detailPasien['pasienRanap']['nama'] }}</strong> /
-                                            {{ $detailPasien['pasienRanap']['id'] }}
+                                @foreach ($detailPasienPerDokter[$idDokter['id']] as $key => $detailPasien)
+                                    <tr class="editable-row {{$detailPasien['status']}}" data-id="{{ $detailPasien['Doc_Id'] }}">
+                                        <td>{{ $key + 1 }}</td>
+                                        <td>
+                                            <div class="ok-patient">
+                                                <span class="ok-patient-name">{{ $detailPasien['pasienRanap']['nama'] }}</span>
+                                                <span class="ok-patient-id">#{{ $detailPasien['pasienRanap']['id'] }}</span>
+                                            </div>
                                         </td>
-                                        <td style="padding: 2px 5px; {{ $cellStyle }}">
-                                            {{ $detailPasien['ruangOK'] }} /
-                                            {{ date('H:i', strtotime($detailPasien['jam'])) }}
+                                        <td>
+                                            <div class="ok-room">
+                                                <strong>{{ $detailPasien['ruangOK'] }}</strong>
+                                                {{-- <span>{{ date('H:i', strtotime($detailPasien['jam'])) }}</span> --}}
+                                            </div>
                                         </td>
-                                        <td style="padding: 2px 5px; {{ $cellStyle }}">{{ $detailPasien['diagnosa'] }}</td>
-                                        <td style="padding: 2px 5px; {{ $cellStyle }}">
-                                            {!! $detailPasien['pasienRanap']['ruangan'] !!}
-                                        </td>
+                                        {{-- <td>{{ $detailPasien['diagnosa'] }}</td> --}}
+                                        <td>{!! $detailPasien['pasienRanap']['ruangan'] !!}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -93,8 +65,8 @@
                                 <form class="form_status" method="post" action="{{ route('updateStatus', ['id' => $detailPasien['Doc_Id']]) }}">
                                     @csrf
                                     <div class="mb-3">
-                                    <label for="recipient-name" class="col-form-label">Nama Pasien : </label>
-                                        {{ $detailPasien['pasienRanap']['nama']}} / 
+                                    <label for="recipient-name" class="col-form-label">ID Pasien : </label>
+                                        {{-- {{ $detailPasien['pasienRanap']['nama']}} /  --}}
                                         {{ $detailPasien['pasienRanap']['id']}}
                                     </div>
                                     <div class="mb-3">
@@ -109,7 +81,7 @@
                                         <option value="1">Daftar Pasien</option>
                                         <option value="3">Pasien Dipanggil</option>
                                         <option value="5">Pasien Sudah Di OK</option>
-                                        <option value="6">Durante</option>
+                                        <option value="8">Durante</option>
                                         <option value="7">Selesai</option>
                                         </select>
                                     </div>
@@ -145,7 +117,7 @@
                             <span>ID : {{$detailPasien['pasienRanap']['id']}}</span>
                             </div>
                             <div class="mb-3" style="font-size: 15pt;">
-                            <table class="tableAllPasien table-bordered m-0 table-hover" style="width: 100%">
+                            <table class="tableAllPasien table-hover m-0 table-hover" style="width: 100%">
                                 <thead>
                                 <tr>
                                     <th>ID Pasien</th>
