@@ -1,516 +1,311 @@
-<!DOCTYPE html>
-<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Jadwal OK</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="{{ asset('lte/plugins/fontawesome-free/css/all.min.css') }}">
     {{-- Bootsrap 5 --}}
-    <link rel="stylesheet" href="{{ asset('lte/plugins/bootstrap5/BS5.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('lte/plugins/bootstrap5/BS5.min.css') }}"> 
     <!-- Theme style -->
     <link rel="stylesheet" href="{{ asset('lte/dist/css/adminlte.min.css') }}">
     <!-- overlayScrollbars -->
     <link rel="stylesheet" href="{{ asset('lte/plugins/overlayScrollbars/css/OverlayScrollbars.min.css') }}">
 
     <style>
-        :root {
-            --bg: #f3f6fb;
-            --bg-accent: #e2ecf7;
-            --brand: #0f766e;
-            --brand-dark: #0b4d47;
-            --ink: #0f172a;
-            --muted: #64748b;
-            --card: #ffffff;
-            --border: #e2e8f0;
-            --ok: #16a34a;
-            --warn: #f59e0b;
-            --danger: #ef4444;
-            --info: #3b82f6;
+        .no-click {
+            pointer-events: none;
         }
-
+    
         body {
-            font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-            background: radial-gradient(circle at top, var(--bg-accent), var(--bg));
-            color: var(--ink);
-            min-height: 100vh;
+            background: #eef3f7;
+            font-family: Calibri, sans-serif;
+            padding-bottom: 78px;
         }
-
-        .page-shell {
-            padding-bottom: 72px;
+    
+        .table td {
+            font-size: 17px;
         }
-
-        .page-header {
+    
+        .table tr {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+    
+        .table tr:hover {
+            transform: scale(1.005);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+    
+        .card {
+            border-radius: 18px;
+        }
+    
+        .topbar-style1 {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: linear-gradient(90deg, #0f766e 0%, #0b4d47 100%);
-            color: #f8fafc;
-            box-shadow: 0 10px 30px rgba(15, 118, 110, 0.2);
+            background: linear-gradient(90deg, #0b6b63, #0f766e);
+            color: white;
+            padding: 12px 18px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
         }
-
-        .header-inner {
-            display: grid;
-            grid-template-columns: 1.2fr 2fr 1fr;
-            align-items: center;
-            gap: 16px;
-            padding: 16px 24px;
-        }
-
-        .brand {
+    
+        .brand-box {
             display: flex;
             align-items: center;
             gap: 12px;
         }
-
-        .brand img {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            border: 2px solid rgba(255, 255, 255, 0.4);
+    
+        .brand-box img {
+            width: 60px;
+            height: 46px;
+            border-radius: 60%;
         }
-
+    
         .brand-title {
+            margin: 0;
+            font-size: 25px;
             font-weight: 700;
-            font-size: 18px;
-            letter-spacing: 0.3px;
+            line-height: 1.1;
         }
-
+    
         .brand-subtitle {
+            margin: 0;
             font-size: 12px;
-            color: rgba(248, 250, 252, 0.7);
+            opacity: .9;
         }
-
-        .page-title {
+    
+        .page-title-style1 {
             text-align: center;
         }
-
-        .page-title h1 {
-            font-family: "Playfair Display", serif;
-            font-weight: 700;
-            font-size: 26px;
+    
+        .page-title-style1 h1 {
             margin: 0;
-            letter-spacing: 0.6px;
+            font-size: 35px;
+            font-weight: 700;
+            font-family: Georgia, serif;
         }
-
-        .page-title span {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            color: rgba(248, 250, 252, 0.8);
-        }
-
-        .page-title .pulse {
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
-            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.9);
-            animation: pulse 1.6s infinite;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.9); }
-            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-        }
-
-        .header-actions {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .header-actions .btn {
+    
+        .date-pill-style1 {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 6px 14px;
             border-radius: 999px;
-            padding: 8px 18px;
-            font-weight: 600;
+            background: rgba(255,255,255,.12);
+            font-size: 18px;
         }
-
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-            margin-top: 24px;
+    
+        .summary-card-style1 {
+            background: white;
+            border-radius: 22px;
+            padding: 22px 24px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            height: 100%;
         }
-
-        .summary-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 18px 20px;
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    
+        .summary-label {
+            color: #5b6b7a;
+            font-size: 15px;
+            margin-bottom: 8px;
         }
-
-        .summary-card h3 {
-            font-size: 14px;
-            color: var(--muted);
-            margin: 0 0 6px;
-        }
-
-        .summary-card .value {
+    
+        .summary-value {
             font-size: 22px;
             font-weight: 700;
+            margin-bottom: 10px;
+            color: #0f172a;
         }
-
-        .summary-card .chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(15, 118, 110, 0.1);
-            color: var(--brand-dark);
-            border-radius: 999px;
-            padding: 4px 10px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .schedule-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 18px;
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-            margin-top: 20px;
-        }
-
-        .schedule-scroll {
-            max-height: 62vh;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .schedule-card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px dashed var(--border);
-            margin-bottom: 16px;
-        }
-
-        .schedule-card-header h2 {
-            font-size: 18px;
-            font-weight: 700;
-            margin: 0;
-        }
-
-        .schedule-card-header p {
-            margin: 0;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .table {
-            margin-bottom: 0;
-        }
-
-        .table thead th {
-            background: #f8fafc;
-            text-transform: uppercase;
-            font-size: 11px;
-            letter-spacing: 0.6px;
-            color: var(--muted);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .table tbody tr {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .table tbody tr:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
-        }
-
-        .ok-card {
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            overflow: hidden;
-            background: #ffffff;
-            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.06);
-        }
-
-        .ok-card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 16px;
-            background: linear-gradient(90deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.12));
-        }
-
-        .ok-card-title {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--ink);
-        }
-
-        .ok-card-kicker {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--muted);
-        }
-
-        .ok-card-meta {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--brand-dark);
-            background: rgba(15, 118, 110, 0.12);
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        .ok-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 10px;
-            margin: 0;
-        }
-
-        .ok-table thead th {
-            font-size: 11px;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            color: var(--muted);
+    
+        .mini-badge {
+            display: inline-block;
             padding: 6px 12px;
-            border-bottom: none;
-        }
-
-        .ok-table tbody tr {
-            background: #f8fafc;
-        }
-
-        .ok-table tbody td {
-            padding: 10px 12px;
-            border-top: none;
-            vertical-align: middle;
-        }
-
-        .ok-patient {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .ok-patient-name {
+            border-radius: 999px;
+            background: #dff3ea;
+            color: #0f5132;
+            font-size: 14px;
             font-weight: 600;
-            color: var(--ink);
         }
-
-        .ok-patient-id {
-            font-size: 12px;
-            color: var(--muted);
+    
+        .section-card-style1 {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
         }
-
-        .ok-room {
+    
+        .section-header-style1 {
             display: flex;
-            flex-direction: column;
-            gap: 2px;
-            font-size: 13px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px dashed #d8dee6;
+            padding-bottom: 12px;
         }
-
-        .ok-room strong {
-            color: var(--ink);
+    
+        .section-header-style1 h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
         }
-
-        .ok-table tbody tr.bg-danger,
-        .ok-table tbody tr.bg-danger td,
-        .ok-table tbody tr.bg-danger .ok-patient-name,
-        .ok-table tbody tr.bg-danger .ok-patient-id,
-        .ok-table tbody tr.bg-danger .ok-room strong {
-            color: #ffffff;
+    
+        .section-header-style1 p {
+            margin: 0;
+            color: #64748b;
         }
-
-        .status-bar {
+    
+        .footer-style1 {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(15, 23, 42, 0.9);
-            color: #e2e8f0;
-            backdrop-filter: blur(10px);
-            padding: 10px 20px;
-        }
-
-        .status-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
+            background: #1f2a44;
+            color: white;
+            padding: 10px 18px;
+            display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 13px;
+            justify-content: space-between;
+            gap: 14px;
         }
 
-        .legend {
+        .footer-left {
+            min-width: 230px;
+            font-size: 14px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .footer-center {
             display: flex;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .legend-chip {
-            display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 12px;
+            gap: 10px;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+
+        .footer-right {
+            min-width: 230px;
+            text-align: right;
+            font-size: 22px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
-        .legend-chip::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
+        .legend-pill {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1;
         }
 
-        .legend-waiting { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; }
-        .legend-waiting::before { background: #94a3b8; }
-
-        .legend-call { background: rgba(34, 197, 94, 0.2); color: #bbf7d0; }
-        .legend-call::before { background: #22c55e; }
-
-        .legend-done { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
-        .legend-done::before { background: #f59e0b; }
-
-            .legend-durante { background: rgba(59, 130, 246, 0.2); color: #bfdbfe; }
-        .legend-durante::before { background: #3b82f6; }
-
-        .legend-finish { background: rgba(246, 246, 246, 0.2); color: #fecaca; }
-        .legend-finish::before { background: #ef4444; }
-
-        .jmlh_pasien {
-            font-weight: 700;
-            font-size: 16px;
+        .legend-daftar {
+            background: #dfe0e2;
+            color: rgb(12, 12, 12);
         }
 
-        @media (max-width: 991px) {
-            .header-inner {
-                grid-template-columns: 1fr;
+        .legend-panggil {
+            background: #16a34a;
+            color: white;
+        }
+
+        .legend-ok {
+            background: #f59e0b;
+            color: #1f2937;
+        }
+
+        .legend-durante {
+            background: #2563eb;
+            color: white;
+        }
+
+        .legend-selesai {
+            background: #ef4444;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .footer-style1 {
+                flex-direction: column;
+                align-items: stretch;
                 text-align: center;
             }
 
-            .header-actions {
-                justify-content: center;
-            }
-
-            .summary-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .status-content {
-                grid-template-columns: 1fr;
+            .footer-left,
+            .footer-right {
+                min-width: unset;
                 text-align: center;
             }
 
-            .status-content > div {
+            .footer-center {
                 justify-content: center;
             }
         }
     </style>
 </head>
 
-<body>
-    <div class="page-shell">
-        <header class="page-header">
-            <div class="container-fluid">
-                <div class="header-inner">
-                    <div class="brand">
-                        <img src="{{ asset('images/logo.png') }}" alt="Logo RS Aisyiyah Bojonegoro">
+<body style="background-color: #EEF3F7;">    
+    <div class="topbar-style1">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <div class="brand-box">
+                        <img src="{{ asset('images/logo.png') }}" alt="Logo">
                         <div>
-                            <div class="brand-title">RS Aisyiyah Bojonegoro</div>
-                            <div class="brand-subtitle">Pusat informasi jadwal operasi</div>
+                            <p class="brand-title">RS Aisyiyah Bojonegoro</p>
+                            <p class="brand-subtitle">Cepat Menangani Ramah Melayani Dengan Islami</p>
                         </div>
                     </div>
-                    <div class="page-title">
-                        <h1>Jadwal Kegiatan Operasi</h1>
-                        <span><span class="pulse"></span>{{ $hariDays }} {{ date('d-m-Y', strtotime($hariIni)) }}</span>
+                </div>
+    
+                <div class="col-md-6">
+                    <div class="page-title-style1">
+                        <h1>Jadwal Operasi</h1>                        
                     </div>
-                    <div class="header-actions loginEdit">
+                </div>
+    
+                <div class="col-md-3 text-end">
+                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:10px;">
+                
+                        <div class="date-pill-style1" style="margin-top:0;">
+                            {{ $hariDays }}, {{ \Carbon\Carbon::parse($hariIni)->translatedFormat('d F Y') }}
+                        </div>
+                
                         @if (Auth::user())
-                            <div class="dropdown">
-                                <button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu">
-                                    <i class="fas fa-bars"></i>
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="{{ route('edit_jadwalok') }}" target="_blank">Edit Jadwal</a></li>
-                                </ul>
-                            </div>
+                            <a href="{{ route('edit_jadwalok') }}" target="_blank"
+                               class="btn btn-light"
+                               style="border-radius:50%; width:42px; height:42px; display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-bars"></i>
+                            </a>
                         @else
-                            <div class="dropdown">
-                                <button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu">
-                                    <i class="fas fa-bars"></i>
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="{{ route('login') }}" target="_blank">Login</a></li>
-                                </ul>
-                            </div>
+                            <a href="{{ route('login') }}" target="_blank" class="btn btn-light">
+                                Login
+                            </a>
                         @endif
+                
                     </div>
                 </div>
             </div>
-        </header>
-
-        <main class="container-fluid">
-            <div class="summary-grid">
-                <div class="summary-card">
-                    <h3>Total operasi hari ini</h3>
-                    <div class="value jmlh_pasien">Jumlah Operasi</div>
-                    <span class="chip"><i class="fas fa-calendar-check"></i> Terjadwal</span>
-                </div>
-                {{-- <div class="summary-card">
-                    <h3>Auto refresh</h3>
-                    <div class="value">Setiap 2 detik</div>
-                    <span class="chip"><i class="fas fa-sync-alt"></i> Real time</span>
-                </div> --}}
-                <div class="summary-card">
-                    <h3>Informasi penanggung jawab</h3>
-                    <div class="value">Tim OK &amp; Perawat Bedah</div>
-                    <span class="chip"><i class="fas fa-user-nurse"></i> Terkoordinasi</span>
-                </div>
-            </div>
-
-            <section class="schedule-card">
-                <div class="schedule-card-header">
-                    <div>
-                        <h2>Jadwal Operasi</h2>
-                        <p>Daftar operasi pada hari ini.</p>
-                    </div>
-                    <div class="chip"><i class="fas fa-shield-alt"></i> Informasi internal</div>
-                </div>
-                <div id="jadwalDokter" class="schedule-scroll">
-                    @include('halaman.partials.jadwalok')
-                </div>
-            </section>
-        </main>
+        </div>
     </div>
 
-    <div class="status-bar">
-        <div class="status-content container-fluid">
-            <div>Reload halaman dalam <strong id="countdown">2</strong> detik</div>
-            <div class="legend">
-                <span class="legend-chip legend-waiting">Daftar Pasien</span>
-                <span class="legend-chip legend-call">Pasien Dipanggil</span>
-                <span class="legend-chip legend-done">Pasien Sudah Di OK</span>
-                 <span class="legend-chip legend-durante">Durante</span>
-                <span class="legend-chip legend-finish">Selesai</span>
+    <section class="content" style="margin-bottom: 30px;">
+        <div class="container-fluid">
+            <div id="jadwalDokter"> <!-- Beri id khusus untuk bagian yang ingin di-update via AJAX -->
+                @include('halaman.partials.jadwalok')
             </div>
-            <div class="text-end"><span class="jmlh_pasien">Jumlah Operasi</span></div>
         </div>
+    </section>
+
+
+    <div class="footer-style1">
+    <div class="footer-left">
+        Reload halaman dalam <span id="countdown">2</span> detik
     </div>
 
     <div class="footer-center">
@@ -526,8 +321,9 @@
     </div>
 </div>
 </body>
-{{-- lkhdsflkh --}}
+
 <footer>
+
     <!-- jQuery -->
     <script src="{{ asset('lte/plugins/jquery/jquery.min.js')}}"></script>
     <!-- jQuery UI 1.11.4 -->
@@ -537,25 +333,21 @@
         $.widget.bridge('uibutton', $.ui.button)
     </script>
     <!-- Bootstrap 5 -->
-    <script src="{{ asset('lte/plugins/bootstrap5/BS5.min.js')}}"></script>
-    <script src="{{ asset('lte/plugins/bootstrap5/jquery.min.js')}}"></script>
-    <script src="{{ asset('lte/plugins/bootstrap5/toastr.min.js')}}"></script>
+    <script src="{{ asset('lte/plugins/bootstrap5/BS5.min.js')}}"></script> 
+    <script src="{{ asset('lte/plugins/bootstrap5/jquery.min.js')}}"></script> 
+    <script src="{{ asset('lte/plugins/bootstrap5/toastr.min.js')}}"></script> 
     <!-- overlayScrollbars -->
     <script src="{{ asset('lte/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js')}}"></script>
     <!-- AdminLTE App -->
-    <script src="{{ asset('lte/dist/js/adminlte.js')}}"></script>
+    <script src="{{ asset('lte/dist/js/adminlte.js')}}"></script> 
     <script src="{{ asset('js/sweetalert.all.min.js') }}"></script>
     <script>
         $(document).ready(function() {
             const csrf_token = $('meta[name="csrf-token"]').attr('content')
             let refreshInterval; // Variable to store the interval ID
-            let countdownTime = 1; // Set interval duration (in seconds)
+            let countdownTime = 2; // Set interval duration (in seconds)
             let countdown; // Variable to store the countdown
-            let autoScrollInterval;
-            let scrollDirection = 1;
-            let isScrollPaused = false;
-            let pauseTimer;
-
+            
             refreshData();
             // Fungsi untuk melakukan AJAX request
             function refreshData() {
@@ -563,31 +355,17 @@
                     url: '{{ route('lihat-jadwalok') }}', // Pastikan route benar
                     type: 'GET',
                     success: function(data) {
-
+                        
                         $('#jadwalDokter').html(data.html); // Update bagian ini dengan respon dari server
 
                         if (data.user == null) {
                             $('.loginEdit').html(
-                                '<div class="dropdown">' +
-                                    '<button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu">' +
-                                        '<i class="fas fa-bars"></i>' +
-                                    '</button>' +
-                                    '<ul class="dropdown-menu dropdown-menu-end">' +
-                                        '<li><a class="dropdown-item" href="{{ route('login') }}" target="_blank">Login</a></li>' +
-                                    '</ul>' +
-                                '</div>'
+                                '<a href="{{ route('login') }}" target="_blank" class="btn btn-primary">Login</a>'
                             );
                         } else {
                             // Update HTML untuk user yang login
                             $('.loginEdit').html(
-                                '<div class="dropdown">' +
-                                    '<button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu">' +
-                                        '<i class="fas fa-bars"></i>' +
-                                    '</button>' +
-                                    '<ul class="dropdown-menu dropdown-menu-end">' +
-                                        '<li><a class="dropdown-item" href="{{ route('edit_jadwalok') }}" target="_blank">Edit Jadwal</a></li>' +
-                                    '</ul>' +
-                                '</div>'
+                                '<a href="{{ route('edit_jadwalok') }}" target="_blank" class="btn btn-warning">Edit</a>'
                             );
                         }
                         $('.jmlh_pasien').text('Jumlah Operasi' + ' ' + data.jumlahPasien);
@@ -608,7 +386,7 @@
                         document.querySelectorAll('.edit-ID').forEach(function(button) {
                             button.addEventListener('click', function(event) {
                                 event.stopPropagation();  // Mencegah propagasi event ke elemen <tr>
-
+                                
                                 const docId = button.getAttribute('data-doc-id');
                                 selectedIdPasien = docId;
                                 const modalTarget = `#editIDPasien${docId}`;
@@ -623,8 +401,7 @@
                                 }
                             });
                         });
-
-                        startAutoScroll();
+                        
                         document.querySelectorAll('.close-modal-btn').forEach(function(button) {
                             button.addEventListener('click', function() {
                                 closeModal();
@@ -654,7 +431,7 @@
                     countdownTime--;
                     $('#countdown').text(countdownTime); // Update tampilan countdown
                     if (countdownTime <= 0) {
-
+                        
                         // Pastikan modal hanya ditutup jika memang seharusnya
                         if (selectedDocId && modalIsOpen(selectedDocId)) {
                             closeModal();
@@ -676,59 +453,9 @@
 
             // Jalankan interval saat halaman pertama kali dimuat
             startInterval();
-            startAutoScroll();
-
+            
             function isModalOpen() {
                 return $('.modal:visible').length > 0;  // Mengecek apakah ada modal yang terbuka
-            }
-
-            function startAutoScroll() {
-                const container = document.getElementById('jadwalDokter');
-                if (!container) {
-                    return;
-                }
-
-                if (autoScrollInterval) {
-                    clearInterval(autoScrollInterval);
-                }
-
-                // Auto-scroll jadwal: ubah angka interval (ms) untuk memperlambat/mempercepat.
-                // Jeda di atas/bawah diatur lewat pauseTimer saat mentok.
-                autoScrollInterval = setInterval(function() {
-                    if (isModalOpen()) {
-                        return;
-                    }
-
-                    if (isScrollPaused) {
-                        return;
-                    }
-
-                    const maxScroll = container.scrollHeight - container.clientHeight;
-                    if (maxScroll <= 0) {
-                        container.scrollTop = 0;
-                        return;
-                    }
-
-                    container.scrollTop += scrollDirection;
-
-                    if (container.scrollTop >= maxScroll) {
-                        scrollDirection = -1;
-                        container.scrollTop = maxScroll;
-                        isScrollPaused = true;
-                        clearTimeout(pauseTimer);
-                        pauseTimer = setTimeout(function() {
-                            isScrollPaused = false;
-                        }, 1000);
-                    } else if (container.scrollTop <= 0) {
-                        scrollDirection = 1;
-                        container.scrollTop = 0;
-                        isScrollPaused = true;
-                        clearTimeout(pauseTimer);
-                        pauseTimer = setTimeout(function() {
-                            isScrollPaused = false;
-                        }, 1000);
-                    }
-                }, 90);
             }
 
             $(document).on('shown.bs.modal', '.modal', function() {
@@ -752,7 +479,7 @@
                 loadTableAllPasien(searchValue, docId); // Panggil fungsi loadTableAllPasien dengan nilai pencarian
             });
 
-
+            
             let selectedDocId = null;
             let selectedIdPasien = null;
 
@@ -800,7 +527,7 @@
 
                     // Reset selectedDocId setelah modal ditutup
                     selectedDocId = null;
-
+                    
                 }
             }
             function closeModalEditID() {
@@ -820,12 +547,12 @@
 
                     // Reset selectedDocId setelah modal ditutup
                     selectedIdPasien = null;
-
+                    
                 }
             }
 
             function loadTableAllPasien(searchValue = '', docId = '') {
-
+                
                 $.ajax({
                     url: '{{ route("tableAllPasien") }}',
                     method: 'GET',
@@ -863,8 +590,8 @@
                     $.ajax({
                         url: '{{ route("gantiId") }}',
                         method: 'POST',
-                        data: {
-                            pasienId: pasienId,
+                        data: { 
+                            pasienId: pasienId, 
                             pasienIdBefore: pasienIdBefore
                         },
                         headers: {
@@ -889,5 +616,5 @@
 
         });
     </script>
+
 </footer>
-</html>
