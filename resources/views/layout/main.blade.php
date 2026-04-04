@@ -137,6 +137,17 @@
               </p>
             </a>
           </li>
+          <li class="nav-item">
+            <a href="{{route('tambah_jadwal_jadop')}}" 
+            class="nav-link d-flex align-items-center 
+            {{ Request::routeIs('tambah_jadwal_jadop') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-plus"></i>
+              <p class="ml-2 mb-0">
+                Tambah Jadwal Dari Jadwal OP
+              </p>
+            </a>
+          </li>
+          </li>
         </ul>
       </nav>
     </div>
@@ -144,6 +155,7 @@
 
   <!-- Content Wrapper. Contains page content -->
   @yield('content')
+  
   <!-- /.content-wrapper -->
   <footer class="main-footer">
     <strong><a href="https://rsabojonegoro.com/">RSA Bojonegoro</a>.</strong>

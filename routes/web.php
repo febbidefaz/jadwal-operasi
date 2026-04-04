@@ -1,12 +1,13 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\LoginController;
 use App\Http\Controllers\JadwalController;
+use App\Http\Controllers\JadwalJadopController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PasienRajalController;
 use App\Http\Controllers\PasienRanapController;
 use App\Http\Controllers\PasienTemporaryController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -78,6 +79,14 @@ Route::middleware(['auth'])->group(function() {
 
     //!RUTE UNTUK LOGOUT
     Route::get('/logout', [LoginController::class,'logout'])->name('logout');
+
+    //RUTE UNTUK TAMBAH DARI JADWAL OPERASI YANG SUDAH DI INPUT DI BILLING
+    Route::get('/tambah-jadwal-jadop', [JadwalJadopController::class, 'tambahJadwalJadop'])
+    ->name('tambah_jadwal_jadop');
+    Route::post('/inputJadwalOp', [JadwalJadopController::class, 'inputJadwal'])
+    ->name('jadwal_jadop.InputJadwal');
+    Route::post('/jadwal-op/selesai', [JadwalJadopController::class, 'setSelesai'])
+    ->name('jadwal_jadop.selesai');
 });
 
 
